@@ -1,63 +1,49 @@
 # Tic-Tac-Toe
 
-A small browser-based Tic-Tac-Toe game where you play as X against a computer opponent. The game is implemented as a standalone HTML page with its styles and JavaScript included in `index.html`.
+A Tic-Tac-Toe game that began as a Python and Pygame desktop project and was later converted into a browser game using HTML, CSS, and JavaScript. Both versions let you play as X against the computer as O.
 
-## Features
+## Original version: Python and Pygame
 
-- Start screen and interactive 3 × 3 game board.
-- Play as X against the computer as O.
-- Computer selects an immediate winning move or blocks an immediate player win when available; otherwise it prefers the center, then a corner, then an open cell. It is a simple move heuristic, not a full game-tree search.
-- Detects wins and draws, highlights the winning line, and tracks wins, losses, and draws during the current page session.
-- New Game button resets the board while keeping the current session's scores.
-- Responsive layout and accessible labels for the board and cells.
+The original game is written in Python with Pygame. Its source files and game artwork are included in [`tic-tac-toe_game.tar.gz`](tic-tac-toe_game.tar.gz), under the `assets/` directory.
 
-## Tech stack
+To run it, install Python 3 and Pygame, extract the archive, and run `main.py` from the extracted `assets` directory:
 
-- HTML
-- CSS
-- Vanilla JavaScript
-
-There are no external libraries, package dependencies, build tools, or environment variables for the browser game.
-
-## Project structure
-
-```text
-.
-├── index.html             # Browser game, styles, and game logic
-├── tic-tac-toe.png        # Page icon
-├── favicon.png            # Additional icon asset
-├── start-button.png       # Start screen button artwork
-├── tic-tac-toe_game.apk   # Included Android package artifact
-└── tic-tac-toe_game.tar.gz # Included source/archive artifact
+```bash
+python -m pip install pygame
+tar -xzf tic-tac-toe_game.tar.gz
+cd assets
+python main.py
 ```
 
-The APK and tar archive are included downloads. The browser game described above runs from `index.html`; it does not require either artifact.
+## Converted version: Browser game
 
-## Getting started
+The converted version is the standalone [`index.html`](index.html) page. It includes its CSS and JavaScript, so it does not need a build step, package installation, or server. Open `index.html` in a modern browser to play. Keep the PNG files in the project folder so the page icon and start screen artwork can load.
 
-No installation or build step is needed. Clone or download the repository and open `index.html` in a modern web browser. Keep the PNG files alongside it so the page icon and start button artwork load correctly.
-
-You can also serve the files locally with Python 3:
+You can also serve the project locally with Python 3:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000> in your browser.
+Then visit <http://localhost:8000>.
 
-## Usage
+## Gameplay
 
-1. Open the page and select the start button.
-2. Choose an empty square to place X. The computer then places O.
-3. Continue until a player wins or the board is full. The result and session score appear above the board.
-4. Select **New Game** to play again.
+- Select the start button, then choose an empty square to place X. The computer responds as O.
+- The computer takes an immediate winning move or blocks an immediate player win when possible. Otherwise, it prefers the center, then a corner, then another open square. This is a simple heuristic rather than a full game-tree search.
+- Wins and draws are detected, the winning line is highlighted, and the browser version tracks wins, losses, and draws during the current page session.
+- Select **New Game** to reset the board while keeping the current browser session's score.
 
-## Possible future improvements
+## Project files
 
-- Use a complete minimax strategy for computer moves.
-- Add a choice of difficulty or a two-player mode.
-- Save scores between browser sessions.
+```text
+.
+├── index.html              # Converted browser game, styles, and game logic
+├── tic-tac-toe.png         # Browser page icon
+├── favicon.png             # Additional icon asset
+├── start-button.png        # Browser start screen artwork
+├── tic-tac-toe_game.tar.gz # Original Python/Pygame source and assets
+└── tic-tac-toe_game.apk    # Android package artifact
+```
 
-## Contributing
-
-Suggestions and small improvements are welcome. Open an issue to discuss a change, or submit a pull request with a clear description of what you changed.
+The archive also contains the Pygame source (`main.py` and `functions.py`) and artwork. The APK is included as a download; the browser version does not require it.
